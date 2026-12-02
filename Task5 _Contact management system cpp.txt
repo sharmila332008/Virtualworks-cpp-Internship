@@ -1,0 +1,94 @@
+// Task5 - Contact Management System
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Contact {
+string name;
+string phone;
+string email;
+};
+
+vector<Contact> contacts;
+
+void addContact() {
+Contact c;
+cout << "Enter Name: ";
+cin.ignore();
+getline(cin, c.name);
+cout << "Enter Phone: ";
+getline(cin, c.phone);
+cout << "Enter Email: ";
+getline(cin, c.email);
+contacts.push_back(c);
+cout << "Contact Added Successfully!\n" << endl;
+}
+
+void displayContacts() {
+cout << "\n=== ALL CONTACTS ===" << endl;
+if(contacts.empty()) {
+cout << "No contacts yet!\n" << endl;
+return;
+}
+for(int i=0; i<contacts.size(); i++) {
+cout << i+1 << ". Name: " << contacts[i].name << endl;
+cout << " Phone: " << contacts[i].phone << endl;
+cout << " Email: " << contacts[i].email << endl << endl;
+}
+}
+
+void searchContact() {
+string searchName;
+cout << "Enter name to search: ";
+cin.ignore();
+getline(cin, searchName);
+bool found = false;
+for(int i=0; i<contacts.size(); i++) {
+if(contacts[i].name == searchName) {
+cout << "\nContact Found!" << endl;
+cout << "Name: " << contacts[i].name << endl;
+cout << "Phone: " << contacts[i].phone << endl;
+cout << "Email: " << contacts[i].email << endl << endl;
+found = true;
+break;
+}
+}
+if(!found) cout << "Contact Not Found!\n" << endl;
+}
+
+void deleteContact() {
+string delName;
+cout << "Enter name to delete: ";
+cin.ignore();
+getline(cin, delName);
+for(int i=0; i<contacts.size(); i++) {
+if(contacts[i].name == delName) {
+contacts.erase(contacts.begin() + i);
+cout << "Contact Deleted Successfully!\n" << endl;
+return;
+}
+}
+cout << "Contact Not Found!\n" << endl;
+}
+
+int main() {
+int choice;
+cout << "=== CONTACT MANAGEMENT SYSTEM ===" << endl;
+while(true) {
+cout << "\n1. Add Contact\n2. View All Contacts\n3. Search Contact\n4. Delete Contact\n5. Exit\n";
+cout << "Enter choice: ";
+cin >> choice;
+
+if(choice1) addContact();
+else if(choice2) displayContacts();
+else if(choice3) searchContact();
+else if(choice4) deleteContact();
+else if(choice==5) {
+cout << "Exiting... Thank you!" << endl;
+break;
+}
+else cout << "Invalid choice!\n" << endl;
+}
+return 0;
+}
